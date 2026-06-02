@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Project Timeline · Friends &amp; Co Project Hub</title>
+<style>
+  :root {
+    --orange: #E8753D;
+    --orange-dark: #C95E2C;
+    --orange-soft: #FBE9DE;
+    --cream: #FBF7F2;
+    --ink: #1F1B17;
+    --ink-soft: #4A4036;
+    --muted: #7A6F63;
+    --line: #E8DFD3;
+    --line-soft: #F1EAE0;
+    --green: #4F7A3D;
+    --green-soft: #E4EEDE;
+    --amber: #B7822A;
+    --amber-soft: #FAEDD1;
+    --blue: #3D5C7A;
+    --blue-soft: #E1E9F1;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 1px 2px rgba(31, 27, 23, 0.04), 0 8px 24px rgba(31, 27, 23, 0.06);
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: var(--orange-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  nav.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 247, 242, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .nav-brand-mark {
+    width: 28px; height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    display: flex; align-items: center; justify-content: center;
+    color: white; font-weight: 700; font-size: 0.8rem;
+  }
+  .nav-back {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+  }
+  .nav-back:hover {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    text-decoration: none;
+  }
+
+  .hero {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 3rem 1.5rem 1.5rem;
+  }
+  .hero-eyebrow {
+    color: var(--orange-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(1.75rem, 4vw, 2.5rem);
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+  }
+  .hero-sub {
+    font-size: 1.05rem;
+    color: var(--ink-soft);
+    max-width: 55rem;
+    margin: 0;
+  }
+
+  section {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 1.5rem 1.5rem 2rem;
+  }
+
+  .toolbar {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1rem 1.25rem;
+    margin-bottom: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+  }
+  .toolbar-row {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-wrap: wrap;
+  }
+  .toolbar-label {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    min-width: 5rem;
+  }
+  .filter-btn {
+    background: var(--cream);
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.875rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .filter-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange-dark);
+  }
+  .filter-btn.active {
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+  }
+  .search-input {
+    flex: 1;
+    min-width: 12rem;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.45rem 0.95rem;
+    font-size: 0.9rem;
+    font-family: inherit;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  .search-input:focus {
+    outline: 2px solid var(--orange);
+    outline-offset: 1px;
+    background: white;
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .tl-item {
+    position: relative;
+    padding: 0.75rem 1rem 1.25rem;
+    margin-bottom: 0.25rem;
+    border-radius: var(--radius);
+    transition: background 0.15s ease;
+  }
+  .tl-item:hover {
+    background: white;
+    box-shadow: var(--shadow);
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -1.75rem;
+    top: 1.1rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--orange);
+  }
+  .tl-item[data-phase="1"]::before { border-color: var(--blue); }
+  .tl-item[data-phase="2"]::before { border-color: var(--green); }
+  .tl-item[data-phase="3"]::before { border-color: var(--amber); }
+  .tl-item[data-phase="4"]::before { border-color: var(--orange); }
+  .tl-item[data-phase="beyond"]::before { border-color: var(--orange-dark); background: var(--orange-soft); }
+
+  .tl-date {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .tl-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1.02rem;
+    margin-bottom: 0.25rem;
+  }
+  .tl-body {
+    color: var(--ink-soft);
+    font-size: 0.92rem;
+    margin-bottom: 0.5rem;
+  }
+  .tl-tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.35rem;
+  }
+  .tl-tag {
+    display: inline-block;
+    padding: 0.15rem 0.55rem;
+    border-radius: 6px;
+    font-size: 0.72rem;
+    font-weight: 600;
+    background: var(--line-soft);
+    color: var(--ink-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+  }
+  .tl-tag.phase1 { background: var(--blue-soft); color: var(--blue); }
+  .tl-tag.phase2 { background: var(--green-soft); color: var(--green); }
+  .tl-tag.phase3 { background: var(--amber-soft); color: var(--amber); }
+  .tl-tag.phase4 { background: var(--orange-soft); color: var(--orange-dark); }
+  .tl-tag.beyond { background: #F3DCD2; color: #8E3F1B; }
+
+  .tl-empty {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  .summary-bar {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 1rem;
+  }
+  .summary-bar strong { color: var(--ink); }
+
+  footer {
+    max-width: 1100px;
+    margin: 2rem auto 0;
+    padding: 1.5rem 1.5rem 3rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+    text-align: center;
+  }
+
+  @media (max-width: 640px) {
+    .hero { padding: 2rem 1rem 1.25rem; }
+    section { padding: 1rem; }
+    .timeline { padding-left: 1.5rem; }
+    .tl-item::before { left: -1.5rem; }
+    .toolbar-label { min-width: auto; }
+  }
+  @media print {
+    nav.topnav, .toolbar { display: none; }
+    body { background: white; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-mark">F&amp;</div>
+      <span>Friends &amp; Co Project Hub</span>
+    </div>
+    <a href="index.html" class="nav-back">&larr; Back to overview</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="hero-eyebrow">Detailed Work Log</div>
+  <h1>Project Timeline</h1>
+  <p class="hero-sub">A chronological record of work completed, decisions made, and milestones reached on the Friends &amp; Co website redesign from July 2025 through May 2026. Includes all client requests, fixes, design rounds, and team transitions.</p>
+</div>
+
+<section>
+  <div class="toolbar">
+    <div class="toolbar-row">
+      <span class="toolbar-label">Filter</span>
+      <button class="filter-btn active" data-filter="all">All</button>
+      <button class="filter-btn" data-filter="1">Phase 1</button>
+      <button class="filter-btn" data-filter="2">Phase 2</button>
+      <button class="filter-btn" data-filter="3">Phase 3</button>
+      <button class="filter-btn" data-filter="4">Phase 4</button>
+      <button class="filter-btn" data-filter="beyond">Beyond Scope</button>
+    </div>
+    <div class="toolbar-row">
+      <span class="toolbar-label">Search</span>
+      <input type="text" class="search-input" id="searchInput" placeholder="Type to filter by keyword (e.g. footer, donate, accessibility)">
+    </div>
+  </div>
+
+  <div class="summary-bar"><strong id="visibleCount">0</strong> entries shown</div>
+
+  <div class="timeline" id="timelineEl">
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jun 19, 2025</div>
+      <div class="tl-title">Initial planning meeting with Lorraine</div>
+      <div class="tl-body">Project kickoff discussion with Lorraine Monteagut to scope the redesign.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span><span class="tl-tag">Lorraine</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jun 21, 2025</div>
+      <div class="tl-title">Project outline &amp; payment plan delivered</div>
+      <div class="tl-body">Four-phase proposal sent to Lorraine covering audit, build, post-launch, and SEO/analytics enhancements. Meeting minutes also delivered.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span><span class="tl-tag">Lorraine</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jun 23, 2025</div>
+      <div class="tl-title">Plan approved pending board sign-off</div>
+      <div class="tl-body">Lorraine confirmed enthusiasm for the plan; awaiting final budget approval from board.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jun 30, 2025</div>
+      <div class="tl-title">Board approval received</div>
+      <div class="tl-body">Project officially greenlit by the Friends &amp; Co board.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jul 2, 2025</div>
+      <div class="tl-title">Backend cleanup: spam comments reviewed</div>
+      <div class="tl-body">Reviewed all comments in moderation, confirmed spam, marked accordingly.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jul 7, 2025</div>
+      <div class="tl-title">Website audit &amp; proposed sitemap</div>
+      <div class="tl-body">Full audit (Salesforce, Constant Contact, Events Calendar, analytics) plus revised sitemap delivered to Lorraine.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jul 8, 2025</div>
+      <div class="tl-title">Design &amp; media audit</div>
+      <div class="tl-body">Follow-up audit covering colors, fonts, and brand assets.</div>
+      <div class="tl-tags"><span class="tl-tag phase1">Phase 1</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Jul–Aug 2025</div>
+      <div class="tl-title">Beta site stood up at friendscobeta.com</div>
+      <div class="tl-body">Working environment created for design and build review before launch.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Aug 14, 2025</div>
+      <div class="tl-title">iATS donation portal access</div>
+      <div class="tl-body">Access granted to iATS form builder. Donation form styling and structure work began.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Aug 19, 2025</div>
+      <div class="tl-title">iATS form styling progress</div>
+      <div class="tl-body">Initial styling tests on the iATS form. Confirmed font, color, and layout direction with Lorraine. "In Memory Of" tribute section identified as future collapsible work.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Aug–Sept 2025</div>
+      <div class="tl-title">Core page design &amp; build on beta</div>
+      <div class="tl-body">About, Programs, Get Involved, Donate, News &amp; Resources, Staff &amp; Board, Support, Contact, Other Ways to Give, Friendship Services, Be A Friend, and Coffee Talk built on friendscobeta.com.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 7, 2025</div>
+      <div class="tl-title">Pages added to beta: Support, About, Staff &amp; Board</div>
+      <div class="tl-body">Status update sent to Lorraine. Additional pages built and pushed to beta.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 10, 2025</div>
+      <div class="tl-title">URL mapping spreadsheet</div>
+      <div class="tl-body">Complete URL map with notes and redirect strategy delivered to Lorraine for the migration.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 11, 2025</div>
+      <div class="tl-title">Beta site login provided to Lorraine</div>
+      <div class="tl-body">Direct access for client review on the beta site.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 17, 2025</div>
+      <div class="tl-title">Donation form integrated on home page</div>
+      <div class="tl-body">iATS form fully functional on home page and donate page, with selected options auto-populating.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 19, 2025</div>
+      <div class="tl-title">Migration plan delivered</div>
+      <div class="tl-body">Migration approach defined: targeted replacement rather than full override to preserve plugins, users, and existing functionality.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 23–26, 2025</div>
+      <div class="tl-title">Final pre-launch edits</div>
+      <div class="tl-body">Donate form headline changed to "Give Today," edits to View Schedule buttons, Other Ways to Give content updates with expandable sections, Contact page additions, donate page refinements.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 28, 2025</div>
+      <div class="tl-title">Site launched live</div>
+      <div class="tl-body">Full migration completed. Redesigned site rolled to friendsco.org with all core pages active.</div>
+      <div class="tl-tags"><span class="tl-tag phase2">Phase 2</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Sep 29, 2025</div>
+      <div class="tl-title">First wave of post-launch fixes</div>
+      <div class="tl-body">Volunteer portal link restored to Get Involved dropdown, Coffee Talk training page updated, additional team-requested fixes.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 2, 2025</div>
+      <div class="tl-title">PDF added to News page</div>
+      <div class="tl-body">Time-sensitive PDF added to top of News page per Lorraine's urgent request.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 6, 2025</div>
+      <div class="tl-title">Team transition: Lorraine departs F&amp;Co</div>
+      <div class="tl-body">Amber Carlson (Chief Philanthropy Officer) takes over as primary contact. Emma Lucchesi (Senior Director of Programs) introduced as programs contact.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Amber</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 7, 2025</div>
+      <div class="tl-title">Website progress summary for new team</div>
+      <div class="tl-body">High-level summary of completed work and next steps shared with Amber and Emma to align on priorities going forward.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Amber</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 8–10, 2025</div>
+      <div class="tl-title">Calendar &amp; Staffing page updates</div>
+      <div class="tl-body">Time-sensitive event calendar updates and staffing page edits completed. Recurring events plugin issue identified and resolved via plugin update.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 13, 2025</div>
+      <div class="tl-title">Remembering Our Friends page live</div>
+      <div class="tl-body">Page made public (previously hidden). New WordPress posts structure set up so the team can add memorials directly.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 14, 2025</div>
+      <div class="tl-title">Phase 3 payment received</div>
+      <div class="tl-body">Third installment of $2,500 received.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 17, 2025</div>
+      <div class="tl-title">Matching page feedback round 1</div>
+      <div class="tl-body">Emma met with two team members to review the matching page draft. Round of feedback shared.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 21, 2025</div>
+      <div class="tl-title">Onboarding meeting with Amber (Teams)</div>
+      <div class="tl-body">First face-to-face video call with Amber Carlson to align on direction after Lorraine's departure.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Amber</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 22, 2025</div>
+      <div class="tl-title">Older Adult Bios page progress update</div>
+      <div class="tl-body">Single profile pages built using WordPress posts structure. Example single profile live at friendsco.org/older-adult-bios/.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 27, 2025</div>
+      <div class="tl-title">Matching pages URLs updated</div>
+      <div class="tl-body">Updated URLs and created new Phone Companions page. Live at friendsco.org/phone-companions-match and friendsco.org/visiting-companions-match.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 29–Nov 4, 2025</div>
+      <div class="tl-title">Matching request notifications live</div>
+      <div class="tl-body">Automated email notifications functional. First Visiting Companion match requests began flowing through the system.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 3–5, 2025</div>
+      <div class="tl-title">Matching page edits round 2</div>
+      <div class="tl-body">Access and Health tab cleanup, blue circular text box styling consistency, additional small refinements from Emma's notes.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 4–6, 2025</div>
+      <div class="tl-title">Staff &amp; Board page edits</div>
+      <div class="tl-body">Hover label change ("Our Staff" → "Staff and Board") and other small updates from Emma's notes.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 13–25, 2025</div>
+      <div class="tl-title">Support pages content edits (Amber's round)</div>
+      <div class="tl-body">First batch of support page content updates from Amber. Continued working on beta site to refine before pushing to production. Frost pattern image assets received.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Amber</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 17, 2025</div>
+      <div class="tl-title">Billing contact introduced</div>
+      <div class="tl-body">Michael Haas introduced as the billing contact going forward.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Michael</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 20, 2025</div>
+      <div class="tl-title">Events tab outage diagnosed &amp; fixed</div>
+      <div class="tl-body">Events tab stopped working after a plugin auto-update. Issue diagnosed (plugin conflict with Events Calendar), conflicting plugin rolled back, resolved same day.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span><span class="tl-tag">Amber</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 20–Dec 10, 2025</div>
+      <div class="tl-title">Spanish-language program pages revised</div>
+      <div class="tl-body">Café y Conversaciones and Momentos Compartidos edited per the Spanish-speaking programs coordinator's notes. Group Rules of Engagement converted to drop-down design treatment.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 24–25, 2025</div>
+      <div class="tl-title">Events Calendar edits</div>
+      <div class="tl-body">Multiple event removals and additions for December calendar.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 3–7, 2025</div>
+      <div class="tl-title">Spanish-Language Programs page quick edit</div>
+      <div class="tl-body">External link buttons (Darts &amp; Centro Tyrone Guzman) removed from page per Emma's request.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 11, 2025</div>
+      <div class="tl-title">Drop-down format extended to Let's Do Lunch page</div>
+      <div class="tl-body">Group Rules of Engagement drop-down treatment applied to Let's Do Lunch page for consistency.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 12, 2025</div>
+      <div class="tl-title">Donation form preset amounts glitch fix</div>
+      <div class="tl-body">Preset donation amounts not flowing correctly through to the iATS form. Revised CSS applied and tested with both preset ($25) and "Other" amounts ($5). Resolved same day.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Michael</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 19, 2025</div>
+      <div class="tl-title">Support pages mockups approved</div>
+      <div class="tl-body">Planned Giving, Corporate Sponsorship, and Other Ways to Give mockups approved by Amber. Hosted at shafferma08.github.io/support-mockups/.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Amber</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 22, 2025</div>
+      <div class="tl-title">Matching staff notifications expanded</div>
+      <div class="tl-body">Added Georgie Afton (Visiting Companion) and other team members to the matching request notification email list per Emma's request.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Emma</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 29, 2025</div>
+      <div class="tl-title">Paul Cram onboarding meeting</div>
+      <div class="tl-body">Handoff and walkthrough with new Marketing &amp; Communications Manager. Paul becomes primary contact going forward.</div>
+      <div class="tl-tags"><span class="tl-tag phase3">Phase 3</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Jan 12–15, 2026</div>
+      <div class="tl-title">Accessibility review requested &amp; scoped</div>
+      <div class="tl-body">Paul requested a full accessibility and semantic structure review. Confirmed scope and timing.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="phase4">
+      <div class="tl-date">Jan 15–20, 2026</div>
+      <div class="tl-title">Event Calendar plugin issue diagnosed</div>
+      <div class="tl-body">Calendar broke again after another plugin auto-update. Diagnosed and fixed via plugin update. Backup taken before changes.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Jan 21, 2026</div>
+      <div class="tl-title">Accessibility &amp; Structure Review delivered</div>
+      <div class="tl-body">Full review using WAVE, Lighthouse, and axe. No critical issues found. Paul approved Low-Risk/High-Impact updates to move forward.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Feb 2–5, 2026</div>
+      <div class="tl-title">Sitemap / Information Architecture doc</div>
+      <div class="tl-body">Updated sitemap and IA overview document delivered to Paul as a shared Google Doc reference.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Feb 9, 2026</div>
+      <div class="tl-title">Accordion layout concepts</div>
+      <div class="tl-body">Cleaner, more legible accordion patterns developed in response to screen-reader feedback from a vision-impaired user. Mockups for Phone Companions FAQ and Other Ways to Give shared with Paul.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Feb 23, 2026</div>
+      <div class="tl-title">Strategy call with Paul</div>
+      <div class="tl-body">60-minute video call to align on accordion direction, accessibility priorities, and broader visual direction.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Feb 25, 2026</div>
+      <div class="tl-title">Meeting recap with agreed priorities</div>
+      <div class="tl-body">Priorities documented: header update, accordion revisions, footer mockup, standardized templates, blog-style layout direction.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 2, 2026</div>
+      <div class="tl-title">Google Analytics tracking gap flagged</div>
+      <div class="tl-body">Paul flagged that tracking had stopped Feb 4. Investigated and confirmed code wasn't firing.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span><span class="tl-tag">Michael</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 8, 2026</div>
+      <div class="tl-title">Header redesign shared</div>
+      <div class="tl-body">Simplified, clean header design balancing Paul's concepts with modernized navigation. Search popup overlay and full-screen accessible mobile menu.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 8, 2026</div>
+      <div class="tl-title">Footer layout concepts shared</div>
+      <div class="tl-body">Three footer layout options presented on shafferma08.github.io/friendsco-theme-mockups/ for review.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Mar 9, 2026</div>
+      <div class="tl-title">Google Analytics tracking restored</div>
+      <div class="tl-body">Site Kit by Google plugin installed. Paul connected his account to the property; tracking verified working.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 11, 2026</div>
+      <div class="tl-title">Header design approved</div>
+      <div class="tl-body">Paul approved the new header. Especially positive feedback on the mobile navigation feel and accessibility approach.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 17, 2026</div>
+      <div class="tl-title">New header pushed live</div>
+      <div class="tl-body">Header connected to main WordPress menu so links can be managed in one place going forward.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 30, 2026</div>
+      <div class="tl-title">Footer Option 1 approved</div>
+      <div class="tl-body">Paul selected Option 1 for the new footer.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 2, 2026</div>
+      <div class="tl-title">Page load time flagged by Paul</div>
+      <div class="tl-body">Paul noticed slow load times via Google Site Kit. Requested investigation.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Apr 7, 2026</div>
+      <div class="tl-title">Performance review report delivered</div>
+      <div class="tl-body">Full evaluation using Site Kit and PageSpeed Insights. Image loading and behind-the-scenes optimizations identified as primary improvement areas.</div>
+      <div class="tl-tags"><span class="tl-tag phase4">Phase 4</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 8, 2026</div>
+      <div class="tl-title">New footer built on beta</div>
+      <div class="tl-body">Footer Option 1 built on beta site for final review before pushing live.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 10, 2026</div>
+      <div class="tl-title">Footer feedback from Paul</div>
+      <div class="tl-body">Stay Connected section removed (Instagram access locked). Constant Contact placeholder OK to launch with for now.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 11, 2026</div>
+      <div class="tl-title">Other Ways to Give page live</div>
+      <div class="tl-body">Redesigned page pushed live to friendsco.org/other-ways-to-give/.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 15, 2026</div>
+      <div class="tl-title">New footer live on main site</div>
+      <div class="tl-body">Footer pushed live with Paul's edits applied (Stay Connected removed, Constant Contact placeholder in place).</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 21, 2026</div>
+      <div class="tl-title">Phone Companions page redesign on beta</div>
+      <div class="tl-body">New aesthetic direction built and sent to Paul. Positive feedback on photo and responsive design; copy and typography refinements requested.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 25, 2026</div>
+      <div class="tl-title">Background design options (4) for Phone Companions</div>
+      <div class="tl-body">Solid orange, oversized ampersand, flower mark on cream, eyebrow headline variation. Hosted at shafferma08.github.io/friendsco-theme-mockups/phone-companions-bg-mockups.html.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 27, 2026</div>
+      <div class="tl-title">Paul's background preference shared</div>
+      <div class="tl-body">Paul shared a personal favorite (Option C) but suggested an alternate direction better suited for site-wide rollout.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">May 14, 2026</div>
+      <div class="tl-title">Up Top Studio brought in</div>
+      <div class="tl-body">Marianne notified Paul that Sami is joining to support scheduling, invoicing, and daytime communication. Paul approved May 18.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">May 29, 2026</div>
+      <div class="tl-title">Phase 4 details &amp; call scheduling sent to Paul</div>
+      <div class="tl-body">First email from hello@uptopstudio.com. Phase 4 portion confirmed, full project outline referenced, four call time windows proposed for the week of June 1 and June 5.</div>
+      <div class="tl-tags"><span class="tl-tag beyond">Beyond Scope</span><span class="tl-tag">Paul</span></div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  Friends &amp; Co Project Hub · Maintained by Up Top Studio · hello@uptopstudio.com
+</footer>
+
+<script>
+  var allItems = document.querySelectorAll('#timelineEl .tl-item');
+  var currentFilter = 'all';
+  var currentSearch = '';
+
+  function applyFilters() {
+    var visible = 0;
+    allItems.forEach(function (item) {
+      var phaseMatch = currentFilter === 'all' || item.dataset.phase === currentFilter;
+      var searchMatch = currentSearch === '' || item.textContent.toLowerCase().indexOf(currentSearch) !== -1;
+      if (phaseMatch && searchMatch) {
+        item.style.display = '';
+        visible++;
+      } else {
+        item.style.display = 'none';
+      }
+    });
+    document.getElementById('visibleCount').textContent = visible;
+  }
+
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentFilter = btn.dataset.filter;
+      applyFilters();
+    });
+  });
+
+  document.getElementById('searchInput').addEventListener('input', function (e) {
+    currentSearch = e.target.value.toLowerCase().trim();
+    applyFilters();
+  });
+
+  applyFilters();
+</script>
+
+</body>
+</html>

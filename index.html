@@ -1,0 +1,1304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Friends &amp; Co Website Project Hub</title>
+<style>
+  :root {
+    --orange: #E8753D;
+    --orange-dark: #C95E2C;
+    --orange-soft: #FBE9DE;
+    --cream: #FBF7F2;
+    --ink: #1F1B17;
+    --ink-soft: #4A4036;
+    --muted: #7A6F63;
+    --line: #E8DFD3;
+    --line-soft: #F1EAE0;
+    --green: #4F7A3D;
+    --green-soft: #E4EEDE;
+    --amber: #B7822A;
+    --amber-soft: #FAEDD1;
+    --blue: #3D5C7A;
+    --blue-soft: #E1E9F1;
+    --radius: 12px;
+    --radius-lg: 20px;
+    --shadow: 0 1px 2px rgba(31, 27, 23, 0.04), 0 8px 24px rgba(31, 27, 23, 0.06);
+    --shadow-hover: 0 2px 4px rgba(31, 27, 23, 0.06), 0 12px 32px rgba(31, 27, 23, 0.10);
+  }
+
+  * { box-sizing: border-box; }
+
+  html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+    font-size: 1rem;
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  a { color: var(--orange-dark); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  /* NAV */
+  nav.topnav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(251, 247, 242, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav-inner {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0.875rem 1.5rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+  }
+  .nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+  }
+  .nav-brand-mark {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: linear-gradient(135deg, var(--orange) 0%, var(--orange-dark) 100%);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-weight: 700;
+    font-size: 0.8rem;
+  }
+  .nav-links {
+    display: flex;
+    gap: 0.25rem;
+    flex-wrap: wrap;
+  }
+  .nav-links a {
+    color: var(--ink-soft);
+    font-size: 0.875rem;
+    padding: 0.5rem 0.75rem;
+    border-radius: 8px;
+    transition: all 0.15s ease;
+  }
+  .nav-links a:hover {
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    text-decoration: none;
+  }
+
+  /* HERO */
+  .hero {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 3.5rem 1.5rem 2rem;
+  }
+  .hero-eyebrow {
+    color: var(--orange-dark);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 0.75rem;
+  }
+  .hero h1 {
+    font-size: clamp(2rem, 4.5vw, 3rem);
+    margin: 0 0 0.75rem;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .hero-sub {
+    font-size: 1.125rem;
+    color: var(--ink-soft);
+    max-width: 60rem;
+    margin: 0 0 1.5rem;
+  }
+  .hero-meta {
+    display: flex;
+    gap: 0.625rem;
+    align-items: center;
+    flex-wrap: wrap;
+  }
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    padding: 0.375rem 0.75rem;
+    border-radius: 999px;
+    font-size: 0.8rem;
+    font-weight: 600;
+  }
+  .badge-orange { background: var(--orange-soft); color: var(--orange-dark); }
+  .badge-green { background: var(--green-soft); color: var(--green); }
+  .badge-amber { background: var(--amber-soft); color: var(--amber); }
+  .badge-blue { background: var(--blue-soft); color: var(--blue); }
+  .badge-muted { background: white; color: var(--muted); border: 1px solid var(--line); }
+  .badge-dot {
+    width: 8px; height: 8px; border-radius: 50%;
+    background: currentColor;
+  }
+
+  /* SECTION */
+  section {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 2rem 1.5rem;
+  }
+  .section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    flex-wrap: wrap;
+  }
+  .section-head h2 {
+    margin: 0;
+    font-size: 1.5rem;
+    letter-spacing: -0.01em;
+    color: var(--ink);
+    font-weight: 700;
+  }
+  .section-head p {
+    margin: 0;
+    color: var(--muted);
+    font-size: 0.95rem;
+  }
+
+  /* STATS */
+  .stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .stat {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1.5rem;
+    transition: all 0.2s ease;
+  }
+  .stat:hover {
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+    border-color: var(--orange-soft);
+  }
+  .stat-label {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    margin-bottom: 0.625rem;
+  }
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--ink);
+    letter-spacing: -0.02em;
+    line-height: 1;
+  }
+  .stat-sub {
+    color: var(--ink-soft);
+    font-size: 0.85rem;
+    margin-top: 0.5rem;
+  }
+
+  /* STATUS BOARD */
+  .board {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1.25rem;
+  }
+  .col {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+    min-height: 280px;
+  }
+  .col-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 1rem;
+    padding-bottom: 0.75rem;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  .col-title {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 0.95rem;
+  }
+  .col-count {
+    background: var(--cream);
+    color: var(--ink-soft);
+    font-size: 0.8rem;
+    font-weight: 600;
+    padding: 0.125rem 0.5rem;
+    border-radius: 999px;
+  }
+  .card {
+    background: var(--cream);
+    border-radius: var(--radius);
+    padding: 0.875rem 1rem;
+    margin-bottom: 0.625rem;
+    border-left: 3px solid var(--line);
+    transition: all 0.2s ease;
+    cursor: pointer;
+  }
+  .card:hover {
+    background: white;
+    box-shadow: var(--shadow);
+    transform: translateX(2px);
+  }
+  .card.done { border-left-color: var(--green); }
+  .card.progress { border-left-color: var(--amber); }
+  .card.upcoming { border-left-color: var(--blue); }
+  .card-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 0.925rem;
+    margin-bottom: 0.25rem;
+    line-height: 1.35;
+  }
+  .card-meta {
+    color: var(--muted);
+    font-size: 0.8rem;
+  }
+  .card-details {
+    display: none;
+    margin-top: 0.625rem;
+    padding-top: 0.625rem;
+    border-top: 1px solid var(--line);
+    font-size: 0.875rem;
+    color: var(--ink-soft);
+  }
+  .card.open .card-details { display: block; }
+
+  /* TIMELINE */
+  .timeline-controls {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+  }
+  .filter-btn {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: 999px;
+    padding: 0.4rem 0.875rem;
+    font-size: 0.85rem;
+    color: var(--ink-soft);
+    cursor: pointer;
+    transition: all 0.15s ease;
+    font-family: inherit;
+  }
+  .filter-btn:hover {
+    border-color: var(--orange);
+    color: var(--orange-dark);
+  }
+  .filter-btn.active {
+    background: var(--orange);
+    color: white;
+    border-color: var(--orange);
+  }
+
+  .timeline {
+    position: relative;
+    padding-left: 1.75rem;
+  }
+  .timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.45rem;
+    top: 0.5rem;
+    bottom: 0.5rem;
+    width: 2px;
+    background: var(--line);
+  }
+  .tl-item {
+    position: relative;
+    padding-bottom: 1.5rem;
+  }
+  .tl-item::before {
+    content: "";
+    position: absolute;
+    left: -1.75rem;
+    top: 0.4rem;
+    width: 1rem;
+    height: 1rem;
+    border-radius: 50%;
+    background: white;
+    border: 3px solid var(--orange);
+  }
+  .tl-item[data-phase="1"]::before { border-color: var(--blue); }
+  .tl-item[data-phase="2"]::before { border-color: var(--green); }
+  .tl-item[data-phase="3"]::before { border-color: var(--amber); }
+  .tl-item[data-phase="4"]::before { border-color: var(--orange); }
+  .tl-item[data-phase="beyond"]::before { border-color: var(--orange-dark); background: var(--orange-soft); }
+
+  .tl-date {
+    color: var(--muted);
+    font-size: 0.8rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    text-transform: uppercase;
+    margin-bottom: 0.25rem;
+  }
+  .tl-title {
+    font-weight: 600;
+    color: var(--ink);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .tl-body {
+    color: var(--ink-soft);
+    font-size: 0.925rem;
+    margin-bottom: 0.375rem;
+  }
+  .tl-tag {
+    display: inline-block;
+    padding: 0.15rem 0.5rem;
+    border-radius: 6px;
+    font-size: 0.75rem;
+    font-weight: 600;
+    background: var(--line-soft);
+    color: var(--ink-soft);
+    margin-right: 0.25rem;
+  }
+  .tl-tag.phase1 { background: var(--blue-soft); color: var(--blue); }
+  .tl-tag.phase2 { background: var(--green-soft); color: var(--green); }
+  .tl-tag.phase3 { background: var(--amber-soft); color: var(--amber); }
+  .tl-tag.phase4 { background: var(--orange-soft); color: var(--orange-dark); }
+  .tl-tag.beyond { background: #F3DCD2; color: #8E3F1B; }
+
+  /* PAYMENTS / HOURS TABLES */
+  .table-wrap {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+  }
+  table.data {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.925rem;
+  }
+  table.data th, table.data td {
+    padding: 0.875rem 1.25rem;
+    text-align: left;
+    border-bottom: 1px solid var(--line-soft);
+  }
+  table.data thead {
+    background: var(--cream);
+  }
+  table.data th {
+    color: var(--muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+  }
+  table.data tbody tr:last-child td {
+    border-bottom: none;
+  }
+  table.data tbody tr:hover {
+    background: var(--cream);
+  }
+  table.data tfoot {
+    background: var(--orange-soft);
+  }
+  table.data tfoot td {
+    font-weight: 700;
+    color: var(--orange-dark);
+    border-bottom: none;
+  }
+  .amount { font-variant-numeric: tabular-nums; font-weight: 600; }
+  .status-cell { font-weight: 600; }
+  .status-cell.paid { color: var(--green); }
+  .status-cell.pending { color: var(--amber); }
+
+  /* CONSTANTS / STANDARDS */
+  .standards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 1rem;
+  }
+  .standard-card {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem 1.5rem;
+    transition: all 0.2s ease;
+  }
+  .standard-card:hover {
+    border-color: var(--orange-soft);
+    box-shadow: var(--shadow);
+  }
+  .standard-card h3 {
+    margin: 0 0 0.75rem;
+    font-size: 1.05rem;
+    color: var(--ink);
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+  }
+  .standard-icon {
+    width: 28px;
+    height: 28px;
+    border-radius: 8px;
+    background: var(--orange-soft);
+    color: var(--orange-dark);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 0.95rem;
+  }
+  .standard-card ul {
+    margin: 0;
+    padding-left: 1.25rem;
+    color: var(--ink-soft);
+    font-size: 0.9rem;
+  }
+  .standard-card li { margin-bottom: 0.375rem; line-height: 1.45; }
+  .standard-card li:last-child { margin-bottom: 0; }
+
+  /* TEAM */
+  .team-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+  }
+  .person {
+    background: white;
+    border: 1px solid var(--line);
+    border-radius: var(--radius-lg);
+    padding: 1.25rem;
+  }
+  .person-name {
+    font-weight: 700;
+    color: var(--ink);
+    font-size: 1rem;
+    margin-bottom: 0.25rem;
+  }
+  .person-role {
+    color: var(--orange-dark);
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 0.625rem;
+  }
+  .person-org {
+    color: var(--muted);
+    font-size: 0.85rem;
+    margin-bottom: 0.5rem;
+  }
+  .person-contact {
+    color: var(--ink-soft);
+    font-size: 0.82rem;
+    border-top: 1px solid var(--line-soft);
+    padding-top: 0.625rem;
+    margin-top: 0.625rem;
+  }
+
+  /* PLACEHOLDER */
+  .placeholder {
+    background: white;
+    border: 2px dashed var(--line);
+    border-radius: var(--radius-lg);
+    padding: 2.5rem 1.5rem;
+    text-align: center;
+    color: var(--muted);
+  }
+  .placeholder strong { color: var(--ink-soft); }
+  .placeholder p { margin: 0.375rem 0; font-size: 0.925rem; }
+
+  /* FOOTER */
+  footer {
+    max-width: 1200px;
+    margin: 2rem auto 0;
+    padding: 2rem 1.5rem 3rem;
+    border-top: 1px solid var(--line);
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1rem;
+  }
+  footer .footer-brand {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    color: var(--ink-soft);
+    font-weight: 600;
+  }
+
+  /* RESPONSIVE */
+  @media (max-width: 640px) {
+    .nav-inner { flex-direction: column; align-items: flex-start; }
+    .nav-links { width: 100%; overflow-x: auto; flex-wrap: nowrap; }
+    .hero { padding: 2rem 1rem 1.5rem; }
+    section { padding: 1.5rem 1rem; }
+    .hero h1 { font-size: 1.75rem; }
+  }
+
+  @media print {
+    nav.topnav { display: none; }
+    .filter-btn { display: none; }
+    body { background: white; }
+    .card, .stat, .col, .standard-card, .person { box-shadow: none; }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topnav">
+  <div class="nav-inner">
+    <div class="nav-brand">
+      <div class="nav-brand-mark">F&amp;</div>
+      <span>Friends &amp; Co Project Hub</span>
+    </div>
+    <div class="nav-links">
+      <a href="#overview">Overview</a>
+      <a href="#agenda">For Our Call</a>
+      <a href="#status">Status</a>
+      <a href="timeline.html">Timeline</a>
+      <a href="#payments">Payments</a>
+      <a href="#closeout">Close-Out</a>
+      <a href="#hours">Hours</a>
+      <a href="#standards">Standards</a>
+      <a href="#team">Team</a>
+    </div>
+  </div>
+</nav>
+
+<div class="hero" id="overview">
+  <div class="hero-eyebrow">Project Hub · Prepared by Up Top Studio</div>
+  <h1>Friends &amp; Co Website Redesign</h1>
+  <p class="hero-sub">A living record of what's been built, what's underway, and what's ahead. This document captures work completed since the original June 2025 proposal, including the design refresh, accessibility work, and ongoing improvements that have evolved alongside the original scope.</p>
+  <div class="hero-meta">
+    <span class="badge badge-orange"><span class="badge-dot"></span>Active · Phase 4</span>
+    <span class="badge badge-muted">Project start: July 2025</span>
+    <span class="badge badge-muted">Site live: September 28, 2025</span>
+    <span class="badge badge-muted">Last updated: May 29, 2026</span>
+  </div>
+</div>
+
+<section id="agenda" style="padding-top:1rem;">
+  <div style="background:linear-gradient(135deg, var(--orange-soft) 0%, #FFF6EE 100%); border:1px solid #F0CFB4; border-radius:var(--radius-lg); padding:1.5rem 1.75rem;">
+    <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:0.5rem;margin-bottom:1rem;">
+      <h2 style="margin:0;font-size:1.25rem;color:var(--orange-dark);">For Our Call</h2>
+      <span class="badge badge-orange" style="background:white;"><span class="badge-dot"></span>June 2, 2026 · 2pm CT</span>
+    </div>
+    <p style="margin:0 0 1rem;color:var(--ink-soft);font-size:0.95rem;">Topics for today's conversation.</p>
+
+    <ol style="margin:0;padding-left:1.25rem;color:var(--ink);font-size:0.95rem;line-height:1.7;">
+      <li><strong>Phone Companions page.</strong> Redesign is complete on beta at friendscobeta.com/new-phone-companions/ and ready for final review and push to live.</li>
+      <li><strong>Site-wide design standards.</strong> Title Case headlines, Albiol script restricted to image overlays, larger minimum text sizes. Ready to start rolling these out as pages are rebuilt.</li>
+      <li><strong>iATS donation form.</strong> Custom CSS work still open. Sami will connect with Michael to get the iATS password and finish the form work.</li>
+      <li><strong>Phase 4 close-out.</strong> Align on remaining items to wrap up Phase 4 cleanly.</li>
+      <li><strong>Next round of work.</strong> Sami will put together a proposal following this call for the design refresh rollout and ongoing site management.</li>
+    </ol>
+  </div>
+</section>
+
+<section id="quick-stats">
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Project Duration</div>
+      <div class="stat-value">10 mo</div>
+      <div class="stat-sub">Active since July 2025</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Pages Live</div>
+      <div class="stat-value">20+</div>
+      <div class="stat-sub">Core site &amp; ongoing additions</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Payments Received</div>
+      <div class="stat-value">$7,500</div>
+      <div class="stat-sub">Across 3 installments</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">Hours Logged</div>
+      <div class="stat-value">240.7</div>
+      <div class="stat-sub">Jul 2025 – May 2026</div>
+    </div>
+  </div>
+</section>
+
+<section id="status">
+  <div class="section-head">
+    <div>
+      <h2>Current Status</h2>
+      <p>What's active and what's coming up. Full work history is in the <a href="timeline.html" style="color:var(--orange-dark); font-weight:600;">timeline</a>.</p>
+    </div>
+  </div>
+
+  <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:1.25rem;">
+
+    <div style="background:white; border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.5rem 1.625rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.125rem;">
+        <span style="width:10px; height:10px; border-radius:50%; background:var(--amber);"></span>
+        <span style="font-weight:700; color:var(--ink); font-size:0.95rem; letter-spacing:0.01em;">In Progress</span>
+      </div>
+      <ul style="list-style:none; padding:0; margin:0;">
+        <li style="padding:0.625rem 0; border-bottom:1px solid var(--line-soft);">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">Phone Companions page</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">Complete on beta, ready to push live</div>
+        </li>
+        <li style="padding:0.625rem 0; border-bottom:1px solid var(--line-soft);">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">iATS donation form custom CSS</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">Awaiting password handoff to Sami</div>
+        </li>
+        <li style="padding:0.625rem 0; border-bottom:1px solid var(--line-soft);">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">Site-wide design standards rollout</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">Ready to begin</div>
+        </li>
+        <li style="padding:0.625rem 0;">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">Phase 4 close-out</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">June 2 call to align</div>
+        </li>
+      </ul>
+    </div>
+
+    <div style="background:white; border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.5rem 1.625rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.125rem;">
+        <span style="width:10px; height:10px; border-radius:50%; background:var(--blue);"></span>
+        <span style="font-weight:700; color:var(--ink); font-size:0.95rem; letter-spacing:0.01em;">Up Next</span>
+      </div>
+      <ul style="list-style:none; padding:0; margin:0;">
+        <li style="padding:0.625rem 0; border-bottom:1px solid var(--line-soft);">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">Next-round proposal</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">From Up Top Studio, following the June call</div>
+        </li>
+        <li style="padding:0.625rem 0; border-bottom:1px solid var(--line-soft);">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">New design aesthetic rollout</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">Apply standards across remaining pages</div>
+        </li>
+        <li style="padding:0.625rem 0;">
+          <div style="font-weight:600; color:var(--ink); font-size:0.94rem; line-height:1.35;">Original Phase 4 items to revisit</div>
+          <div style="color:var(--muted); font-size:0.82rem; margin-top:0.15rem;">SEO, keyword work, ecommerce — to discuss</div>
+        </li>
+      </ul>
+    </div>
+
+    <div style="background:var(--cream); border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.5rem 1.625rem;">
+      <div style="display:flex; align-items:center; gap:0.5rem; margin-bottom:1.125rem;">
+        <span style="width:10px; height:10px; border-radius:50%; background:var(--green);"></span>
+        <span style="font-weight:700; color:var(--ink); font-size:0.95rem; letter-spacing:0.01em;">Recently Completed</span>
+      </div>
+      <ul style="list-style:none; padding:0; margin:0;">
+        <li style="padding:0.5rem 0; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:0.5rem;">
+          <span style="color:var(--ink); font-size:0.9rem;">Other Ways to Give redesign</span>
+          <span style="color:var(--muted); font-size:0.78rem; white-space:nowrap;">Apr 2026</span>
+        </li>
+        <li style="padding:0.5rem 0; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:0.5rem;">
+          <span style="color:var(--ink); font-size:0.9rem;">New footer (Option 1)</span>
+          <span style="color:var(--muted); font-size:0.78rem; white-space:nowrap;">Apr 2026</span>
+        </li>
+        <li style="padding:0.5rem 0; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:0.5rem;">
+          <span style="color:var(--ink); font-size:0.9rem;">New header design</span>
+          <span style="color:var(--muted); font-size:0.78rem; white-space:nowrap;">Mar 2026</span>
+        </li>
+        <li style="padding:0.5rem 0; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:0.5rem;">
+          <span style="color:var(--ink); font-size:0.9rem;">Google Analytics restored</span>
+          <span style="color:var(--muted); font-size:0.78rem; white-space:nowrap;">Mar 2026</span>
+        </li>
+        <li style="padding:0.5rem 0; border-bottom:1px solid var(--line-soft); display:flex; justify-content:space-between; gap:0.5rem;">
+          <span style="color:var(--ink); font-size:0.9rem;">Accessibility &amp; Structure Review</span>
+          <span style="color:var(--muted); font-size:0.78rem; white-space:nowrap;">Jan 2026</span>
+        </li>
+        <li style="padding:0.5rem 0; display:flex; justify-content:space-between; gap:0.5rem;">
+          <span style="color:var(--ink); font-size:0.9rem;">Core site launched live</span>
+          <span style="color:var(--muted); font-size:0.78rem; white-space:nowrap;">Sep 2025</span>
+        </li>
+      </ul>
+      <a href="timeline.html" style="display:inline-flex; align-items:center; gap:0.25rem; margin-top:1rem; color:var(--orange-dark); font-size:0.85rem; font-weight:600;">See all completed work in timeline &rarr;</a>
+    </div>
+
+  </div>
+</section>
+
+<section id="timeline">
+  <div class="section-head">
+    <div>
+      <h2>Work Timeline</h2>
+      <p>The full chronological work log lives on its own page with filters and search.</p>
+    </div>
+    <a href="timeline.html" style="display:inline-flex;align-items:center;gap:0.375rem;background:var(--orange);color:white;padding:0.625rem 1.125rem;border-radius:999px;font-weight:600;font-size:0.9rem;text-decoration:none;">View full timeline &rarr;</a>
+  </div>
+  <p style="color:var(--ink-soft);margin-top:0;">Spans July 2025 through May 2026: project kickoff, site build, launch, post-launch fixes, accessibility work, design refresh, and ongoing improvements. Filterable by phase and searchable by keyword.</p>
+</section>
+
+<section id="timeline-hidden" style="display:none;">
+  <div class="timeline-controls">
+    <button class="filter-btn active" data-filter="all">All</button>
+    <button class="filter-btn" data-filter="1">Phase 1</button>
+    <button class="filter-btn" data-filter="2">Phase 2</button>
+    <button class="filter-btn" data-filter="3">Phase 3</button>
+    <button class="filter-btn" data-filter="4">Phase 4</button>
+    <button class="filter-btn" data-filter="beyond">Beyond Scope</button>
+  </div>
+  <div class="timeline" id="timelineEl">
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jun 21, 2025</div>
+      <div class="tl-title">Project outline &amp; payment plan delivered</div>
+      <div class="tl-body">Four-phase proposal sent to Lorraine Monteagut covering audit, build, post-launch, and SEO/analytics enhancements. Board approval received June 30.</div>
+      <span class="tl-tag phase1">Phase 1</span>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jul 7, 2025</div>
+      <div class="tl-title">Website audit &amp; proposed sitemap</div>
+      <div class="tl-body">Full audit (Salesforce, Constant Contact, Events Calendar, analytics) plus revised sitemap delivered.</div>
+      <span class="tl-tag phase1">Phase 1</span>
+    </div>
+
+    <div class="tl-item" data-phase="1">
+      <div class="tl-date">Jul 8, 2025</div>
+      <div class="tl-title">Design &amp; media audit</div>
+      <div class="tl-body">Follow-up audit covering colors, fonts, and brand assets.</div>
+      <span class="tl-tag phase1">Phase 1</span>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Jul–Aug 2025</div>
+      <div class="tl-title">Core page design &amp; build on beta</div>
+      <div class="tl-body">About, Programs, Get Involved, Donate, News &amp; Resources, Staff &amp; Board, Support, Contact, and Other Ways to Give built on friendscobeta.com for team review.</div>
+      <span class="tl-tag phase2">Phase 2</span>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Aug 14, 2025</div>
+      <div class="tl-title">iATS donation portal access</div>
+      <div class="tl-body">Access granted to iATS form builder. Donation form styling and structure work began.</div>
+      <span class="tl-tag phase2">Phase 2</span>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 10, 2025</div>
+      <div class="tl-title">URL mapping spreadsheet</div>
+      <div class="tl-body">Complete URL map with notes and redirect strategy delivered for migration.</div>
+      <span class="tl-tag phase2">Phase 2</span>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 17, 2025</div>
+      <div class="tl-title">Donation form integrated on home page</div>
+      <div class="tl-body">iATS form fully functional on the home page and donate page, with selected options auto-populating.</div>
+      <span class="tl-tag phase2">Phase 2</span>
+    </div>
+
+    <div class="tl-item" data-phase="2">
+      <div class="tl-date">Sep 28, 2025</div>
+      <div class="tl-title">Site launched live</div>
+      <div class="tl-body">Full migration completed. New design rolled to friendsco.org with all core pages active.</div>
+      <span class="tl-tag phase2">Phase 2</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Sep–Oct 2025</div>
+      <div class="tl-title">First wave of post-launch fixes</div>
+      <div class="tl-body">Multiple rounds of small fixes from team feedback: volunteer portal link, Coffee Talk training updates, button copy, and form refinements.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 6, 2025</div>
+      <div class="tl-title">Team transition: Lorraine departs</div>
+      <div class="tl-body">Amber Carlson takes over as primary contact. Emma Lucchesi introduced as programs contact.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Oct 2025</div>
+      <div class="tl-title">Older Adult Bios directory</div>
+      <div class="tl-body">Built using WordPress posts to support the team's ongoing bio content workflow.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 2025</div>
+      <div class="tl-title">Matching request forms</div>
+      <div class="tl-body">Phone Companions and Visiting Companions match request forms built. Automated email notifications routed to Marianne, Emma, and other staff.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Nov 2025</div>
+      <div class="tl-title">Spanish-language program pages</div>
+      <div class="tl-body">Café y Conversaciones and Momentos Compartidos pages built and edited per team requests.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 2025</div>
+      <div class="tl-title">Support pages mockups</div>
+      <div class="tl-body">Planned Giving, Corporate Sponsorship, and Other Ways to Give mockups created and approved by Amber Dec 19.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="3">
+      <div class="tl-date">Dec 29, 2025</div>
+      <div class="tl-title">Paul Cram onboarding</div>
+      <div class="tl-body">Handoff meeting with new Marketing &amp; Communications Manager. Paul becomes primary contact.</div>
+      <span class="tl-tag phase3">Phase 3</span>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Jan 21, 2026</div>
+      <div class="tl-title">Accessibility &amp; Structure Review</div>
+      <div class="tl-body">Full review using WAVE, Lighthouse, and axe. No critical issues found. Paul approved low-risk/high-impact updates.</div>
+      <span class="tl-tag phase4">Phase 4</span>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Jan 2026</div>
+      <div class="tl-title">MonsterInsights plugin removed</div>
+      <div class="tl-body">Cleanup of legacy analytics plugin.</div>
+      <span class="tl-tag phase4">Phase 4</span>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Jan–Feb 2026</div>
+      <div class="tl-title">Donation form CAPTCHA fix</div>
+      <div class="tl-body">Multi-week effort to diagnose and resolve. iATS portal access restored; form fully functional.</div>
+      <span class="tl-tag phase4">Phase 4</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Feb 9, 2026</div>
+      <div class="tl-title">Accordion concepts</div>
+      <div class="tl-body">Layout concepts addressing screen-reader feedback from a vision-impaired user. Mockups for Phone Companions FAQ and Other Ways to Give.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Feb 23, 2026</div>
+      <div class="tl-title">Strategy call with Paul</div>
+      <div class="tl-body">60-minute video call to align on direction. Recap with agreed priorities sent Feb 25.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 8, 2026</div>
+      <div class="tl-title">Header redesign &amp; footer concepts</div>
+      <div class="tl-body">New header design (clean desktop, search popup, accessible mobile menu) and 3 footer layout options shared on beta.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Mar 9, 2026</div>
+      <div class="tl-title">Google Analytics tracking restored</div>
+      <div class="tl-body">Tracking gap (since Feb 4) diagnosed. Site Kit by Google plugin installed and verified.</div>
+      <span class="tl-tag phase4">Phase 4</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Mar 17, 2026</div>
+      <div class="tl-title">New header live</div>
+      <div class="tl-body">Header approved by Paul Mar 11 and pushed live Mar 17.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="4">
+      <div class="tl-date">Apr 7, 2026</div>
+      <div class="tl-title">Page performance review report</div>
+      <div class="tl-body">Identified image loading and behind-the-scenes optimizations as main areas. Sent to Paul.</div>
+      <span class="tl-tag phase4">Phase 4</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 8, 2026</div>
+      <div class="tl-title">New footer built on beta</div>
+      <div class="tl-body">Footer Option 1 built. Paul's feedback (Apr 10): remove Stay Connected section. Constant Contact placeholder OK to launch.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 11, 2026</div>
+      <div class="tl-title">Other Ways to Give live</div>
+      <div class="tl-body">Redesigned page pushed live.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 21, 2026</div>
+      <div class="tl-title">Phone Companions redesign on beta</div>
+      <div class="tl-body">New aesthetic direction built and sent to Paul. Liked photo and responsive design; requested copy/typography refinements.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">Apr 25, 2026</div>
+      <div class="tl-title">Background design mockups (4 options)</div>
+      <div class="tl-body">Solid orange, oversized ampersand, flower mark on cream, eyebrow headline variation. Hosted at shafferma08.github.io/friendsco-theme-mockups/phone-companions-bg-mockups.html</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+    <div class="tl-item" data-phase="beyond">
+      <div class="tl-date">May 14, 2026</div>
+      <div class="tl-title">Up Top Studio brought in</div>
+      <div class="tl-body">Marianne notified Paul that Sami is joining the project to support scheduling, invoicing, and daytime communication. Paul approved.</div>
+      <span class="tl-tag beyond">Beyond Scope</span>
+    </div>
+
+  </div>
+</section>
+<!-- /timeline-hidden -->
+
+<section id="payments">
+  <div class="section-head">
+    <div>
+      <h2>Payments Received</h2>
+      <p>Confirmed payments to date. Phase 4 invoice has not yet been issued.</p>
+    </div>
+  </div>
+  <div class="table-wrap">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Date</th>
+          <th>Amount</th>
+          <th>Status</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>July 21, 2025</td>
+          <td class="amount">$2,500</td>
+          <td class="status-cell paid">Paid</td>
+        </tr>
+        <tr>
+          <td>August 18, 2025</td>
+          <td class="amount">$2,500</td>
+          <td class="status-cell paid">Paid</td>
+        </tr>
+        <tr>
+          <td>October 14, 2025</td>
+          <td class="amount">$2,500</td>
+          <td class="status-cell paid">Paid</td>
+        </tr>
+        <tr>
+          <td>Phase 4 invoice (final)</td>
+          <td class="amount">—</td>
+          <td class="status-cell pending">Not yet issued</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total received</td>
+          <td class="amount">$7,500</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+</section>
+
+<section id="closeout">
+  <div class="section-head">
+    <div>
+      <h2>Closing Phase 4</h2>
+      <p>Final invoice and the deliverables it covers, per the November 5, 2025 commitment.</p>
+    </div>
+  </div>
+
+  <div style="background:white; border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.75rem 2rem; box-shadow:var(--shadow); margin-bottom:1.25rem;">
+    <div style="display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:1rem; padding-bottom:1.25rem; border-bottom:1px solid var(--line-soft); margin-bottom:1.5rem;">
+      <div>
+        <div style="color:var(--muted); font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.375rem;">Final Invoice to Close Original Contract</div>
+        <div style="font-size:2.75rem; font-weight:700; color:var(--orange-dark); letter-spacing:-0.02em; line-height:1;">$2,500</div>
+      </div>
+      <div style="text-align:right;">
+        <div style="color:var(--muted); font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.375rem;">Hours Logged</div>
+        <div style="font-size:1.5rem; font-weight:700; color:var(--ink); letter-spacing:-0.01em;">47.2 <span style="color:var(--muted); font-size:1rem; font-weight:500;">of 50 committed</span></div>
+        <div style="color:var(--muted); font-size:0.85rem; margin-top:0.25rem;">Nov 5, 2025 – June 2, 2026</div>
+      </div>
+    </div>
+
+    <div style="color:var(--ink-soft); font-size:0.95rem; margin-bottom:1.5rem;">Per Marianne's Nov 5, 2025 email to Emma and Amber, the final $2,500 payment covers the last 50 hours of project work. This invoice closes that block with three remaining deliverables.</div>
+
+    <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(240px, 1fr)); gap:0.875rem;">
+
+      <div style="background:var(--cream); border-left:4px solid var(--green); border-radius:var(--radius); padding:1rem 1.125rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem; color:var(--green); font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:0.375rem;">
+          <span style="background:var(--green); color:white; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;">1</span>
+          Deliverable
+        </div>
+        <div style="font-weight:600; color:var(--ink); font-size:1rem; margin-bottom:0.25rem;">Phone Companions push to live</div>
+        <div style="color:var(--ink-soft); font-size:0.875rem;">Redesigned page is complete on beta. Final review and push to live on friendsco.org/phone-companions/.</div>
+      </div>
+
+      <div style="background:var(--cream); border-left:4px solid var(--amber); border-radius:var(--radius); padding:1rem 1.125rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem; color:var(--amber); font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:0.375rem;">
+          <span style="background:var(--amber); color:white; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;">2</span>
+          Deliverable
+        </div>
+        <div style="font-weight:600; color:var(--ink); font-size:1rem; margin-bottom:0.25rem;">iATS donation form custom CSS</div>
+        <div style="color:var(--ink-soft); font-size:0.875rem;">Sami connects with Michael to retrieve the iATS password, then the custom CSS work is completed.</div>
+      </div>
+
+      <div style="background:var(--cream); border-left:4px solid var(--blue); border-radius:var(--radius); padding:1rem 1.125rem;">
+        <div style="display:flex; align-items:center; gap:0.5rem; color:var(--blue); font-size:0.75rem; font-weight:700; letter-spacing:0.05em; text-transform:uppercase; margin-bottom:0.375rem;">
+          <span style="background:var(--blue); color:white; width:20px; height:20px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; font-size:0.7rem;">3</span>
+          Deliverable
+        </div>
+        <div style="font-weight:600; color:var(--ink); font-size:1rem; margin-bottom:0.25rem;">Accessibility wrap-up</div>
+        <div style="color:var(--ink-soft); font-size:0.875rem;">Complete any remaining "Low-Risk / High-Impact" items from the January 21 accessibility review approved by Paul.</div>
+      </div>
+
+    </div>
+  </div>
+
+  <div style="background:var(--cream); border:1px solid var(--line); border-radius:var(--radius-lg); padding:1.25rem 1.5rem;">
+    <div style="color:var(--orange-dark); font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.625rem;">Notes on Original Phase 4 Scope</div>
+    <p style="margin:0 0 0.625rem; color:var(--ink-soft); font-size:0.92rem; line-height:1.55;">The original Phase 4 scope (keyword research, advanced analytics, ecommerce setup, ongoing SEO) evolved into the design refresh work that began in January 2026: header redesign, footer redesign, Phone Companions, accessibility review, and new design standards. The SEO and ecommerce items from the original Phase 4 outline were not completed.</p>
+    <p style="margin:0; color:var(--ink-soft); font-size:0.92rem; line-height:1.55;">Open to revisit during today's call: which of those original items still belong on the next-round roadmap, and which have been deprioritized as the project's design direction has shifted.</p>
+  </div>
+
+  <div style="background:linear-gradient(135deg, var(--orange-soft) 0%, #FFF6EE 100%); border:1px solid #F0CFB4; border-radius:var(--radius-lg); padding:1.25rem 1.5rem; margin-top:1.25rem;">
+    <div style="color:var(--orange-dark); font-size:0.78rem; font-weight:700; letter-spacing:0.06em; text-transform:uppercase; margin-bottom:0.625rem;">Going Forward</div>
+    <p style="margin:0; color:var(--ink); font-size:0.95rem; line-height:1.55;">After Phase 4 closes, Marianne and Sami will track hours together at the previously agreed <strong>$40/hour</strong> rate (per the Nov 5, 2025 overage commitment). A separate proposal for the next round of work will be sent following today's call.</p>
+  </div>
+</section>
+
+<section id="hours">
+  <div class="section-head">
+    <div>
+      <h2>Hours Log</h2>
+      <p>Time tracked via Clockify across design, build, mockups, revisions, forms, accessibility, and team communication.</p>
+    </div>
+  </div>
+
+  <div class="stats">
+    <div class="stat">
+      <div class="stat-label">Total Hours</div>
+      <div class="stat-value">240.7</div>
+      <div class="stat-sub">July 2025 – May 2026</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">2025</div>
+      <div class="stat-value">209.7</div>
+      <div class="stat-sub">Build, launch, post-launch work</div>
+    </div>
+    <div class="stat">
+      <div class="stat-label">2026 (Jan–May)</div>
+      <div class="stat-value">31.0</div>
+      <div class="stat-sub">Design refresh &amp; ongoing</div>
+    </div>
+  </div>
+
+  <div class="table-wrap" style="margin-top: 1.25rem;">
+    <table class="data">
+      <thead>
+        <tr>
+          <th>Period</th>
+          <th>Hours</th>
+          <th>Focus Areas</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td>2025 (Jul – Dec)</td>
+          <td class="amount">209.7</td>
+          <td>Audit, sitemap, site build, beta site, migration, launch, post-launch fixes, donation form, matching system, Spanish-language pages, Older Adult bios</td>
+        </tr>
+        <tr>
+          <td>2026 (Jan – May)</td>
+          <td class="amount">31.0</td>
+          <td>Accessibility review, header redesign, footer redesign, donation form CAPTCHA fix, Phone Companions redesign, performance review, Google Analytics restoration</td>
+        </tr>
+      </tbody>
+      <tfoot>
+        <tr>
+          <td>Total tracked</td>
+          <td class="amount">240.7</td>
+          <td></td>
+        </tr>
+      </tfoot>
+    </table>
+  </div>
+
+  <p style="margin-top: 1rem; color: var(--muted); font-size: 0.85rem;">Source: Clockify time tracking. Includes both billable project work and ongoing project management.</p>
+</section>
+
+<section id="standards">
+  <div class="section-head">
+    <div>
+      <h2>Design Standards &amp; Client Rules</h2>
+      <p>The agreed-upon constants that guide every page. These were established across the Feb 23 and April 25, 2026 conversations.</p>
+    </div>
+  </div>
+  <div class="standards">
+
+    <div class="standard-card">
+      <h3><span class="standard-icon">Aa</span> Typography</h3>
+      <ul>
+        <li><strong>Title Case headlines</strong> site-wide. No ALL CAPS via CSS text-transform.</li>
+        <li><strong>Albiol script</strong> only used inside image overlays and graphic assets, never as live typed text.</li>
+        <li>Minimum text sizes account for older-adult readability. Eyebrows and captions at ~1.35rem minimum (not the typical ~0.85rem).</li>
+      </ul>
+    </div>
+
+    <div class="standard-card">
+      <h3><span class="standard-icon">¶</span> Content &amp; Layout</h3>
+      <ul>
+        <li>Right-justified body text as the standard for longer content blocks.</li>
+        <li>AP style guidelines applied consistently across all page templates, including event calendar.</li>
+        <li>Standardized layouts to support blog-style content.</li>
+        <li>Remove bottom navigation buttons from program pages.</li>
+        <li>Remove volunteer sign-up prompts from individual program pages.</li>
+      </ul>
+    </div>
+
+    <div class="standard-card">
+      <h3><span class="standard-icon">⚙</span> Workflow</h3>
+      <ul>
+        <li>Mockup → beta site → live site. Always in this order.</li>
+        <li>Mockups hosted at shafferma08.github.io for sharing.</li>
+        <li>Beta site at friendscobeta.com for in-platform review before pushing live.</li>
+      </ul>
+    </div>
+
+    <div class="standard-card">
+      <h3><span class="standard-icon">♿</span> Accessibility</h3>
+      <ul>
+        <li>Accordion navigation patterns to address screen-reader feedback.</li>
+        <li>Larger text sizes throughout for older-adult audience.</li>
+        <li>Accessibility tooling: WAVE, Lighthouse, and axe used for reviews.</li>
+      </ul>
+    </div>
+
+    <div class="standard-card">
+      <h3><span class="standard-icon">🔧</span> Tech Stack</h3>
+      <ul>
+        <li>WordPress with Elementor Pro page builder.</li>
+        <li>Google Analytics via Site Kit by Google plugin (tag: G-TGB746T0ZF).</li>
+        <li>Constant Contact for newsletter signup.</li>
+        <li>iATS for donation processing.</li>
+      </ul>
+    </div>
+
+  </div>
+</section>
+
+<section id="team">
+  <div class="section-head">
+    <div>
+      <h2>Team &amp; Contacts</h2>
+      <p>Active project contacts at Friends &amp; Co and Up Top Studio.</p>
+    </div>
+  </div>
+  <div class="team-grid">
+
+    <div class="person">
+      <div class="person-name">Paul Cram</div>
+      <div class="person-role">Primary Contact</div>
+      <div class="person-org">Friends &amp; Co · Marketing &amp; Communications Manager</div>
+      <div class="person-contact">pcram@friendsco.org<br>612.746.0753</div>
+    </div>
+
+    <div class="person">
+      <div class="person-name">Amber Carlson</div>
+      <div class="person-role">Team Contact</div>
+      <div class="person-org">Friends &amp; Co</div>
+      <div class="person-contact">acarlson@friendsco.org</div>
+    </div>
+
+    <div class="person">
+      <div class="person-name">Emma Lucchesi</div>
+      <div class="person-role">Programs Contact</div>
+      <div class="person-org">Friends &amp; Co</div>
+      <div class="person-contact">—</div>
+    </div>
+
+    <div class="person">
+      <div class="person-name">Michael Haas</div>
+      <div class="person-role">Billing Contact</div>
+      <div class="person-org">Friends &amp; Co</div>
+      <div class="person-contact">mhaas@friendsco.org</div>
+    </div>
+
+    <div class="person">
+      <div class="person-name">Marianne Shaffer</div>
+      <div class="person-role">Design &amp; Build Lead</div>
+      <div class="person-org">Up Top Studio</div>
+      <div class="person-contact">hello@uptopstudio.com</div>
+    </div>
+
+    <div class="person">
+      <div class="person-name">Sami</div>
+      <div class="person-role">Operations &amp; Client Relations</div>
+      <div class="person-org">Up Top Studio</div>
+      <div class="person-contact">hello@uptopstudio.com</div>
+    </div>
+
+  </div>
+</section>
+
+<footer>
+  <div class="footer-brand">
+    <div class="nav-brand-mark">F&amp;</div>
+    Friends &amp; Co Project Hub
+  </div>
+  <div>Maintained by Up Top Studio · hello@uptopstudio.com</div>
+</footer>
+
+<script>
+  // Toggle card expand/collapse
+  function toggleCard(el) {
+    el.classList.toggle('open');
+  }
+
+  // Update column counts
+  function updateCounts() {
+    document.getElementById('count-done').textContent = document.querySelectorAll('#col-done .card').length;
+    document.getElementById('count-progress').textContent = document.querySelectorAll('#col-progress .card').length;
+    document.getElementById('count-upcoming').textContent = document.querySelectorAll('#col-upcoming .card').length;
+  }
+
+  // Timeline phase filter
+  document.querySelectorAll('.filter-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      document.querySelectorAll('.filter-btn').forEach(function (b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      var filter = btn.dataset.filter;
+      document.querySelectorAll('#timelineEl .tl-item').forEach(function (item) {
+        if (filter === 'all' || item.dataset.phase === filter) {
+          item.style.display = '';
+        } else {
+          item.style.display = 'none';
+        }
+      });
+    });
+  });
+
+  updateCounts();
+</script>
+
+</body>
+</html>
